@@ -12,21 +12,21 @@ public class MortgageCalculator {
         this.years = years;
     }
 
-    private int getMonths() {
-        this.years * MONTH_IN_YEAR;
+    private double getMonths() {
+       return this.years * MONTH_IN_YEAR;
     }
 
     private float getMonthlyRate() {
-        this.yearlyPercentageRate / PERCENT / MONTH_IN_YEAR;
+       return this.yearlyPercentageRate / PERCENT / MONTH_IN_YEAR;
     }
 
     private double getFutureValueInterestFactor() {
-        Math.pow((1 + getMonthlyRate()), getMonths());
+       return Math.pow((1 + getMonthlyRate()), getMonths());
     }
 
     // https://www.luminor.lv/lv/privatpersonam/hipotekara-kredita-kalkulators
     public double calculate() {
         double monthlyMortgagePayment = this.credit * (getMonthlyRate() * getFutureValueInterestFactor()) / (getFutureValueInterestFactor() - 1);
-        Math.round(monthlyMortgagePayment * 100d) / 100d; // two digits after the decimal point
+       return Math.round(monthlyMortgagePayment * 100d) / 100d; // two digits after the decimal point
     }
 }
