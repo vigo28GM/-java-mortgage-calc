@@ -3,11 +3,13 @@ import java.util.Scanner;
 
 public class Console {
     public static float readInput(String prompt) {
+        Scanner scanner = new Scanner(System.in);
         System.out.print(prompt);
         return scanner.nextFloat();
     }
 
-    public static float readInput(String prompt, int lowLimit, int highLimit) {
+    public static float readInput(String prompt, int lowLimit, int highLimit, String errorMessage) {
+        float input;
         while (true) {
             System.out.print(prompt);
 
